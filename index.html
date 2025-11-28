@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños Espacial</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Roboto&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="assets/musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <img src="assets/astronauta1.png" alt="Astronauta" id="astronauta">
+  <div id="mensaje-astronauta">¡Hola hermanita! Prepárate para una aventura espacial de cumpleaños 🚀</div>
+
+  <section class="pantalla visible" id="pantalla-1">
+    <h1>🎉 ¡Feliz cumpleaños Hermanita! 🎉</h1>
+    <p>Quiero desearte un feliz cumpleaños esto lo hice con mucho cariño aunque no sea un regalo fisico pero un detallito pequeño y virtual asi que...</p>
+    <p>Hoy viajaremos por el universo de nuestros recuerdos...</p>
+
+    <div class="foto-marco">
+      <center><img src="assets/foto1.jpeg" alt="Foto de ella"></center>
+    </div>
+
+    <button class="next-btn" onclick="siguientePantalla()">Siguiente</button>
+  </section>
+
+  <section class="pantalla" id="pantalla-2">
+    <img src="assets/nave.png" alt="Nave espacial" class="nave">
+
+    <h2>📸 Tus fotografías</h2>
+  
+    <!-- Sobre interactivo -->
+    <div id="sobre" onclick="mostrarTarjeta()">
+      <div class="tapa"></div>
+      <div class="cuerpo"></div>
+      <br>
+      <span class="texto">Haz clic en el sobre</span>
+    </div>
+  
+    <!-- Contenedor de tarjetas que saldrán -->
+    <div id="tarjeta-contenedor"></div>
+  
+    <button class="next-btn" onclick="siguientePantalla()">Siguiente</button>
+  </section>  
+
+  <section class="pantalla" id="pantalla-3">
+
+    <h2>💌 Palabras del corazón <br> (un testamento😅)</h2>
+    <h6 style="text-align: justify;" id="carta">
+      <!-- 🚀 Astronauta decorativo dentro de la carta -->
+    <img src="assets/astronauta2.png" alt="Astronauta" class="astro-carta">
+      Querida hermanita quiero desearte feliz cumpleaños mmm posiblemente atrasado😅yo no suelo felicitar a nadie o quizá de algunas personas que se ver por facebook les se enviar un mensajito por la noche o al día siguiente, asi que ese siempre fue mi costumbre.
+      Asi que decirte que eres la persona especial en mi vida la verdad agradezco tener tu amistad aunque debo decir que tener una mejor amiga es bonito, maravilloso pero tambien es frustrante cuando te hacen renegar uff no sabes cuanto sufro yo ejej, pero gracias por todos esos
+      momentos que la pasamos juntos y que compartimos. <br>
+      Tenemos momentos donde la pasamos super bien y divertidos. En esta ocación no pude hacerte un regalo hermanita pero ya que no pude si me di una idea de hacerlo de forma virtual la verdad no soy muy creativo con estas cosas tal vez lo veas aburrido. Aun asi quiero decirte que te quiero mucho
+      espero y este detalle virtual te haya gustado, ya que el objetivo principal es que TÚ te veas asi de linda como yo te veo hermanita ya que eso te ha estado molestando ultimamente yo quiero verte feliz, y si habrá mometnos donde tal vez te encuentres triste o decaida, quiero repetirtelo
+      que yo estare contigo para darte un abrazo, animo, apoyo y sabes que cuentas conmigo y a pesar de que estemos a distacia y no nos veamos mmm pues tenemos los collares hermanita con eso yo no me separo de ti y siempre tendras a tu mejor amigo, hermanito, confidente ahi a tu lado.🫶💚✨ <br>
+      No lo quiero hacer muy largo hermanita pero muchas Felicidades si es que no la pasaste bien no te desanimes y sigue adelante con tus metas sip. <br>
+      PSDT: Portate bien y ya no hagas renegar hermanita. AHH y tambien recupere nuestra foto ejejej pero casi la maoria se perdio, vamos a tener que reponerlos.😅
+      <!-- 🌟 Imagen decorativa al final de la carta -->
+    <img src="assets/foto7.jpeg" alt="Decoración final" class="decor-final">
+    </h6>
+    <button class="next-btn" onclick="siguientePantalla()">Siguiente</button>
+  </section>
+
+  <section class="pantalla" id="pantalla-4">
+    <h2>😜 ¡Ahora antes de terminar necesito saber algo hermanita!</h2>
+    <h3>Aqui me vas a decir si me quieres o no hermanita y si dices que si pues te mostrare la ultima musica que te dije antes✨, pero si dices que no pues lo entendré que no me quieres.😓</h3>
+    <button id="boton-broma">Me quieres mucho😊</button>
+    <button onclick="siguientePantalla()">No me quieres, me odias💔</button>
+  </section>
+
+  <section class="pantalla" id="pantalla-5">
+  <h2>🎁 Tu regalo final</h2>
+
+  <div class="pantalla-nave">
+    <div class="barra-carga"></div>
+
+    <!-- Viewport que recorta el track -->
+    <div class="viewport">
+      <div class="carrusel" id="carrusel">
+        <!-- Sección 1 -->
+        <div class="seccion">
+          <div class="contenido">
+            <p style="text-align: justify;">😓Bueno ahora ya se que no me quieres, por eso yo siempre supe que mentias al final precionaste que no me querias y te dije que lo entenderia. <br>
+              Ejeje espero no lo tomes mal la bromita que te hice, y tambien quiero que me digas cuanto te tardaste en perseguir el boton😅espero y te hayas tardado 
+              algo siquiera bueno espero te haya gustado este pequeño recorrido asi que ya vamos finalizando...
+            </p>
+          </div>
+        </div>
+
+        <!-- Sección 2 -->
+        <div class="seccion">
+          <div class="lado-izquierdo">
+            <img src="assets/foto6.jpeg" alt="Recuerdo especial">
+          </div>
+          <div class="lado-derecho">
+            <p style="text-align: justify;">Aqui pongo la foto del collar para recordarte que siempre estare de tu lado apoyandote. Un recuerdo que siempre llevaré conmigo. Gracias por estar ahí, hermanita 🌟</p>
+          </div>
+        </div>
+
+        <!-- Sección 3 -->
+        <div class="seccion">
+          <div class="lado-izquierdo">
+            <video src="assets/video2.mp4" controls></video>
+          </div>
+          <div class="lado-derecho">
+            <p style="text-align: justify;">Este video es mi despedida virtual, la musica que te dije esta aqui. Recuerda: siempre estaré contigo, incluso a distancia 🚀</p>
+          </div>
+        </div>
+
+        <!-- Sección 4 -->
+        <div class="seccion">
+          <div class="contenido">
+            <h3 class="fin">FIN</h3>
+            <p style="text-align: justify;">Gracias por acompañarme en este viaje estelar y espero te haya gustado. Te quiero mucho 💚</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flechas de navegación -->
+    <button class="flecha izquierda" onclick="cambiarSeccion(-1)">◀</button>
+    <button class="flecha derecha" onclick="cambiarSeccion(1)">▶</button>
+  </div>
+</section>
+
+
+  <script src="script.js"></script>
+</body>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+</html>

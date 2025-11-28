@@ -1,0 +1,606 @@
+/* ------------------ Base general ------------------ */
+body {
+   margin: 0;
+   font-family: 'Roboto', sans-serif;
+   background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000000 100%);
+   color: white;
+   text-align: center;
+   overflow-x: hidden;
+   position: relative;
+   min-height: 100vh;
+ }
+ 
+ /* ------------------ Cielo: estrellas y luna ------------------ */
+ .star {
+   position: absolute;
+   border-radius: 50%;
+   opacity: 0.8;
+   animation: twinkle 4s infinite ease-in-out;
+ }
+ .star:nth-child(1)  { width: 2px; height: 2px; background: #fff;     top: 10%; left: 20%; animation-delay: 0s; }
+ .star:nth-child(2)  { width: 3px; height: 3px; background: #fdf6e3; top: 30%; left: 70%; animation-delay: 1s; }
+ .star:nth-child(3)  { width: 2px; height: 2px; background: #e0c3fc; top: 50%; left: 40%; animation-delay: 2s; }
+ .star:nth-child(4)  { width: 4px; height: 4px; background: #fceabb; top: 80%; left: 60%; animation-delay: 3s; }
+ .star:nth-child(5)  { width: 2px; height: 2px; background: #d8b4fe; top: 25%; left: 85%; animation-delay: 1.5s; }
+ .star:nth-child(6)  { width: 3px; height: 3px; background: #fff;     top: 65%; left: 15%; animation-delay: 2.5s; }
+ .star:nth-child(7)  { width: 2px; height: 2px; background: #fdf6e3; top: 75%; left: 35%; animation-delay: 0.5s; }
+ .star:nth-child(8)  { width: 3px; height: 3px; background: #e0c3fc; top: 15%; left: 55%; animation-delay: 1.2s; }
+ .star:nth-child(9)  { width: 2px; height: 2px; background: #fceabb; top: 45%; left: 90%; animation-delay: 2.2s; }
+ .star:nth-child(10) { width: 4px; height: 4px; background: #fff;     top: 5%;  left: 5%;  animation-delay: 3.5s; }
+ 
+ @keyframes twinkle {
+   0%, 100% { opacity: 0.8; transform: scale(1); }
+   50%      { opacity: 0.3; transform: scale(1.3); }
+ }
+ 
+ /* Luna decorativa */
+ body::after {
+   content: "";
+   position: absolute;
+   top: 40px;
+   right: 40px;
+   width: 80px;
+   height: 80px;
+   background: radial-gradient(circle at center, #fdf6e3 0%, #f5deb3 70%, #d2b48c 100%);
+   border-radius: 50%;
+   box-shadow: 0 0 30px #fdf6e3;
+   z-index: -1;
+ }
+ 
+ /* Tapiz de puntitos sutiles detrás (si lo quieres mantener) */
+ body::before {
+   content: "";
+   position: absolute;
+   top: 0; left: 0;
+   width: 100%; height: 100%;
+   background-image:
+     radial-gradient(white 1px, transparent 1px),
+     radial-gradient(white 1px, transparent 1px);
+   background-size: 50px 50px, 100px 100px;
+   background-position: 0 0, 25px 25px;
+   z-index: -1;
+   animation: parpadeo 5s infinite;
+ }
+ @keyframes parpadeo {
+   0%, 100% { opacity: 1; }
+   50%      { opacity: 0.6; }
+ }
+ 
+ /* ------------------ Tipografías y secciones ------------------ */
+ h1, h2 {
+   font-family: 'Orbitron', sans-serif;
+   margin-top: 40px;
+   font-size: 2em;
+ }
+ 
+ .pantalla {
+   display: none;
+   padding: 40px 20px;
+   min-height: 100vh;
+   box-sizing: border-box;
+ }
+ .visible {
+   display: block;
+   animation: fadeIn 1s ease-in-out;
+ }
+ @keyframes fadeIn {
+   from { opacity: 0; transform: translateY(20px); }
+   to   { opacity: 1; transform: translateY(0);   }
+ }
+ 
+ /* ------------------ Botones ------------------ */
+ button {
+   padding: 12px 24px;
+   font-size: 16px;
+   background-color: #fdf6e3; /* base lunar */
+   color: #5c4b2b;            /* contraste suave */
+   border: 2px solid #f5deb3; /* dorado pálido */
+   border-radius: 8px;
+   cursor: pointer;
+   margin-top: 20px;
+   transition: all 0.3s ease;
+   box-shadow: 0 0 10px rgba(245, 222, 179, 0.5);
+ }
+ button:hover {
+   background-color: #fceabb;
+   transform: scale(1.05);
+   box-shadow: 0 0 15px rgba(245, 222, 179, 0.8);
+ }
+ 
+ /* Botón "Siguiente" fijo en esquina inferior derecha */
+ .next-btn {
+   position: fixed;
+   right: 20px;
+   bottom: 20px;
+   z-index: 20;
+ }
+ @media screen and (max-width: 600px) {
+   .next-btn {
+     right: 12px;
+     bottom: 12px;
+     font-size: 14px;
+     padding: 10px 18px;
+   }
+ }
+ 
+ /* Mini botón definitivo (aparece en el mensaje centrado) */
+ #mini-next {
+   display: none;
+   margin-top: 10px;
+   padding: 6px 12px;
+   font-size: 12px;
+   background-color: #fdf6e3;
+   color: #5c4b2b;
+   border: 1px solid #f5deb3;
+   border-radius: 6px;
+   cursor: pointer;
+   box-shadow: 0 0 6px rgba(245, 222, 179, 0.6);
+ }
+ #mini-next:hover { background-color: #fceabb; }
+ 
+ /* ------------------ Multimedia ------------------ */
+ img, video {
+   max-width: 90%;
+   height: auto;
+   margin: 10px auto;
+   border-radius: 10px;
+   box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+ }
+ 
+ /* ------------------ Astronauta ------------------ */
+ /* Estado base: esquina inferior izquierda con flotación */
+ #astronauta {
+   position: fixed;
+   bottom: 20px;
+   left: 20px;
+   width: 80px;
+   animation: flotar 4s infinite ease-in-out;
+   z-index: 10;
+ }
+ @keyframes flotar {
+   0%, 100% { transform: translateY(0); }
+   50%      { transform: translateY(-10px); }
+ }
+ 
+ /* Vuelo circular (usa top/left; desactiva flotación durante el vuelo) */
+ #astronauta.volando-circular {
+   position: fixed;
+   animation: vueloCircular 5s ease-in-out forwards;
+   will-change: top, left, transform;
+ }
+ @keyframes vueloCircular {
+   0%   { top: 60%; left: 110%; transform: translate(-50%, -50%); }
+   25%  { top: 15%; left: 75%;  transform: translate(-50%, -50%); }
+   50%  { top: 25%; left: 25%;  transform: translate(-50%, -50%); }
+   75%  { top: 75%; left: 30%;  transform: translate(-50%, -50%); }
+   100% { top: 40%; left: 50%;  transform: translate(-50%, -50%); }
+ }
+ 
+ /* Estado centrado luego de aterrizar (sin flotación) */
+ #astronauta.en-centro {
+   position: fixed !important;
+   top: 65% !important;
+   left: 50% !important;
+   transform: translate(-50%, -50%) !important;
+   width: 120px !important;
+   animation: none !important;   /* desactiva flotación */
+   bottom: auto !important;      /* evita conflicto con bottom */
+   z-index: 15 !important;
+ }
+ 
+ /* ------------------ Mensajes del astronauta ------------------ */
+ /* Mensaje base (esquina) */
+ #mensaje-astronauta {
+   position: fixed;
+   bottom: 120px;
+   left: 100px;
+   max-width: 250px;
+   background: #ffffff;
+   color: #333;
+   padding: 12px 16px;
+   border-radius: 20px;
+   font-size: 14px;
+   font-weight: 500;
+   font-family: 'Roboto', sans-serif;
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+   z-index: 10;
+   text-align: left;
+   line-height: 1.4;
+ }
+ #mensaje-astronauta::after {
+   content: "";
+   position: absolute;
+   bottom: -10px;
+   left: 20px;
+   border-width: 10px 10px 0;
+   border-style: solid;
+   border-color: #ffffff transparent transparent transparent;
+ }
+ 
+ /* Mensaje centrado debajo del astronauta */
+ #mensaje-astronauta.centrado {
+   position: fixed;
+   top: 65%;   /* debajo del astronauta */
+   left: 50%;
+   transform: translateX(-50%);
+   background: #ffffff;
+   color: #333;
+   padding: 12px 16px;
+   border-radius: 20px;
+   font-size: 14px;
+   font-weight: 500;
+   font-family: 'Roboto', sans-serif;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+   text-align: center;
+   line-height: 1.4;
+   max-width: 300px;
+   z-index: 15;
+ }
+ #mensaje-astronauta.centrado::after {
+   content: "";
+   position: absolute;
+   top: -10px;
+   left: 50%;
+   transform: translateX(-50%);
+   border-width: 0 10px 10px;
+   border-style: solid;
+   border-color: transparent transparent #ffffff transparent;
+ }
+ 
+ /* ------------------ Foto con marco “vibora de luz” ------------------ */
+ .foto-marco {
+   display: inline-block;
+   padding: 8px;
+   border-radius: 16px;
+   position: relative;
+   margin: 30px auto;
+   background: linear-gradient(270deg, #fdf6e3, #fceabb, #f5deb3, #fdf6e3);
+   background-size: 600% 600%;
+   animation: marcoLuz 6s ease infinite;
+   box-shadow: 0 0 20px rgba(255, 239, 184, 0.6);
+   border: 4px solid transparent;
+   border-image: linear-gradient(270deg, #fdf6e3, #fceabb, #f5deb3, #fdf6e3) 1;
+ }
+ .foto-marco img {
+   width: 250px;
+   height: auto;
+   border-radius: 12px;
+   display: block;
+ }
+ @keyframes marcoLuz {
+   0%   { background-position: 0% 50%;   }
+   50%  { background-position: 100% 50%; }
+   100% { background-position: 0% 50%;   }
+ }
+ 
+ /* ------------------ Responsividad ------------------ */
+ @media screen and (max-width: 600px) {
+   h1, h2 { font-size: 1.5em; }
+   button { font-size: 14px; padding: 10px 20px; }
+ 
+   #astronauta { width: 60px; bottom: 10px; left: 10px; }
+   #mensaje-astronauta { bottom: 80px; left: 10px; font-size: 12px; max-width: 200px; }
+ 
+   /* Centro adaptado en móvil */
+   #astronauta.en-centro { top: 42%; width: 100px; }
+   #mensaje-astronauta.centrado { top: 66%; max-width: 260px; }
+ }
+ 
+ /*PANTALLA 2*/
+
+/* 🔶 Contenedor del sobre */
+#sobre {
+   position: relative;
+   width: 220px;
+   height: 140px;
+   margin: 60px auto;
+   cursor: pointer;
+   perspective: 1000px;
+ }
+ 
+ /* 📄 Cuerpo del sobre */
+ #sobre .cuerpo {
+   width: 100%;
+   height: 100%;
+   background: linear-gradient(180deg, #fffbe6, #fdf6e3);
+   border: 1px solid #000;
+   border-radius: 6px;
+   position: absolute;
+   top: 0;
+   left: 0;
+   z-index: 1;
+ }
+ 
+/* 🔺 Tapa triangular correcta (apunta hacia abajo desde el borde superior) */
+#sobre .tapa {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 80px; /* un poco más alta para cubrir mejor */
+   background: #f5deb3;
+   border: 1px solid #000;      /* borde negro fino */
+   border-bottom: none;         /* evita doble borde con el cuerpo */
+   clip-path: polygon(50% 100%, 0% 0%, 100% 0%); /* vértice abajo, base arriba */
+   transform-origin: top center; 
+   transition: transform 0.6s ease;
+   z-index: 2;
+ }
+ 
+ /* 🧭 Animación al pasar el mouse: abre hacia atrás */
+ #sobre:hover .tapa {
+   transform: rotateX(-120deg);
+ } 
+ 
+ /* ✏️ Texto debajo del sobre */
+ #sobre .texto {
+   position: relative;              /* antes estaba absolute */
+   margin-top: 160px;               /* lo empuja debajo del sobre */
+   display: block;
+   text-align: center;
+   font-size: 14px;
+   color: #333;
+   background: rgba(255,255,255,0.8);
+   padding: 6px 12px;
+   border-radius: 6px;
+   z-index: 5;                      /* encima del fondo */
+ }
+
+ /* 🖼️ Tarjeta estilo postal */
+.tarjeta {
+  width: 260px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  margin: 20px auto;
+  overflow: hidden;
+  border: 2px solid #f5deb3; /* marco dorado suave */
+  animation: aparecerTarjeta 0.6s ease forwards;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+/* ✨ Animación de entrada */
+@keyframes aparecerTarjeta {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* 📷 Imagen dentro de la tarjeta */
+.tarjeta img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 1px solid #eee;
+}
+
+/* 💬 Frase debajo de la imagen */
+.tarjeta .frase {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #333;
+  font-family: 'Roboto', sans-serif;
+  text-align: center;
+  background: #fffbe6;
+}
+#tarjeta-contenedor {
+  margin-top: 80px;   /* empuja las tarjetas hacia abajo */
+  text-align: center; /* centra las tarjetas */
+}
+.nave {
+  position: absolute;
+  width: 80px; /* ajusta al tamaño del astronauta */
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orbitar 20s infinite linear;
+}
+
+/* Animación orbital con curvas */
+@keyframes orbitar {
+  0%   { transform: translate(-50%, -50%) translateX(150px) translateY(-50px) rotate(0deg); }
+  25%  { transform: translate(-50%, -50%) translateX(200px) translateY(100px) rotate(90deg); }
+  50%  { transform: translate(-50%, -50%) translateX(-150px) translateY(120px) rotate(180deg); }
+  75%  { transform: translate(-50%, -50%) translateX(-200px) translateY(-80px) rotate(270deg); }
+  100% { transform: translate(-50%, -50%) translateX(150px) translateY(-50px) rotate(360deg); }
+}
+
+/*PANTALLA 3*/
+/* 📄 Estilo de la hoja de carta */
+#carta {
+  width: 600px;
+  min-height: 360px;
+  margin: 40px auto;
+  padding: 40px 20px;
+  background: #fff;
+  border: 3px solid #d33; /* borde rojo */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-family: 'Dancing Script', cursive; /* tipografía manuscrita */
+  font-size: 18px;
+  line-height: 1.8;
+  color: #333;
+  position: relative;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 28px,
+    #ccc 29px
+  );
+}
+
+/* 💌 Título centrado */
+#pantalla-3 h2 {
+  text-align: center;
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* 📎 Botón siguiente */
+#pantalla-3 button {
+  display: block;
+  margin: 30px auto 0;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  background: #f5deb3;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#pantalla-3 button:hover {
+  background: #e6c97a;
+}
+
+ /* 🚀 Astronauta arriba a la izquierda dentro de la carta */
+.astro-carta {
+  float: left;
+  width: 60px;
+  height: auto;
+  margin-right: 12px;
+  margin-bottom: 8px;
+}
+
+/* 🌟 Imagen decorativa abajo al centro dentro de la carta */
+.decor-final {
+  display: block;
+  margin: 30px auto 0;
+  width: 80px;
+  height: auto;
+}
+
+/*PANTALLA 4*/
+
+/*PANTALLA 5*/
+/* 🛸 Pantalla digital estilo nave */
+.pantalla-nave {
+  width: 800px;
+  height: auto;
+  margin: 40px auto;
+  padding: 30px 20px;
+  background: radial-gradient(circle at center, #0a0f1c 60%, #000 100%);
+  border: 3px solid #00f0ff;
+  border-radius: 16px;
+  box-shadow: 0 0 20px #00f0ff;
+  position: relative;
+  font-family: 'Orbitron', sans-serif;
+  color: #00f0ff;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* 🧬 Indicadores decorativos */
+.pantalla-nave::before,
+.pantalla-nave::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 6px;
+  background: repeating-linear-gradient(
+    to right,
+    #00f0ff,
+    #00f0ff 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  opacity: 0.3;
+}
+
+.pantalla-nave::before {
+  top: 0;
+}
+.pantalla-nave::after {
+  bottom: 0;
+}
+
+/* 📊 Línea de carga simulada */
+.barra-carga {
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(to right, #00f0ff 60%, #003344 60%);
+  border-radius: 6px;
+  margin: 10px 0 20px;
+  box-shadow: inset 0 0 4px #00f0ff;
+}
+
+/* 📺 Contenido dentro de la pantalla */
+.pantalla-nave .contenido {
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 10px;
+}
+
+/* 🎥 Video final */
+.pantalla-nave video {
+  width: 100%;
+  margin-top: 20px;
+  border: 2px solid #00f0ff;
+  border-radius: 8px;
+}
+
+/* Viewport que recorta el track */
+.viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Track del carrusel */
+.carrusel {
+  display: flex;
+  transition: transform 0.4s ease-in-out; /* más rápido y fluido */
+}
+
+/* Cada sección ocupa 100% del viewport */
+.seccion {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Secciones con imagen/video + texto en fila */
+.seccion:nth-child(2),
+.seccion:nth-child(3) {
+  flex-direction: row;
+}
+
+.lado-izquierdo, .lado-derecho {
+  width: 50%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.lado-izquierdo img, .lado-izquierdo video {
+  width: 100%;
+  max-width: 300px;
+  border: 2px solid #00f0ff;
+  border-radius: 8px;
+}
+
+.lado-derecho p,
+.seccion .contenido p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #00f0ff;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* FIN estilizado */
+.fin {
+  font-size: 48px;
+  font-family: 'Orbitron', sans-serif;
+  color: #00f0ff;
+  margin-bottom: 20px;
+}
+
+
+
+ 
+ 
